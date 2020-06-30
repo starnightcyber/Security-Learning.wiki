@@ -49,6 +49,7 @@ X-Content-Type-Options: nosniff
 ```
 
 ## Cache-Control
+### 功能
 Cache-Control 通用消息头字段，被用于在 http 请求和响应中，通过指定指令来实现缓存机制。缓存指令是单向的，这意味着在请求中设置的指令，不一定被包含在响应中。
 
 任何包含有敏感信息的网页，例如用户个人信息页面或客户结帐页面，都应该设置为 no-cache。原因是防止共享计算机上的某人按下后退按钮或浏览历史并查看个人信息。
@@ -90,6 +91,7 @@ Access-Control-Allow-Origin: http://someone.com # 允许特定域请求
 ```
 
 ## Set-Cookie
+### 功能
 Set-Cookie 响应头被用来由服务器端向客户端发送 cookie。
 
 ### 示例
@@ -101,7 +103,7 @@ Set-Cookie 响应头被用来由服务器端向客户端发送 cookie。
 Set-Cookie: <cookie-name>=<cookie-value>; Domain=<domain-value>; Secure; HttpOnly
 ```
 ## X-XSS-Protection
-
+### 功能
 X-XSS-Protection 响应头是Internet Explorer，Chrome和Safari的一个功能，当检测到跨站脚本攻击 (XSS)时，浏览器将停止加载页面。
 
 ### 示例
