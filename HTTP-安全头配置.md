@@ -1,7 +1,8 @@
 # HTTP安全头说明
 ## Content-Security-Policy
 内容安全策略（CSP）常用来通过指定允许加载哪些资源来防止跨站脚本攻击。在接下来所介绍的所有安全头信息中，CSP 可能是创建和维护花费时间最多的而且也是最容易出问题的。在配置你的网站 CSP 过程中，要小心彻底地测试它，因为阻止某些资源有可能会破坏你的网站的功能。
-### 功能
+
+### 说明
 CSP 的主要目标是减少和报告 XSS 攻击， XSS 攻击利用了浏览器对于从服务器所获取的内容的信任。使得恶意脚本有可能在用户的浏览器中执行，因为浏览器信任其内容来源，即使有时候这些脚本并非来自该站点的服务器当中。
 CSP 通过指定允许浏览器加载和执行那些资源，使服务器管理者有能力减少或消除 XSS 攻击的可能性。 一个 CSP 兼容的浏览器将会仅执行从白名单域获取得到的脚本文件，忽略所有其他的脚本（包括内联脚本）。
 ### 示例
@@ -23,7 +24,7 @@ Content-Security-Policy: default-src 'self'; img-src 'self' https://img.com; obj
 ## Strict-Transport-Security
 Strict-Transport-Security(HSTS) 告诉浏览器该站点只能通过 HTTPS 访问，如果使用了子域，也建议对任何该站点的子域强制执行此操作。
 
-### 功能
+### 说明
 一个站点如果接受了一个 HTTP 请求，然后跳转到 HTTPS，用户可能在开始跳转前，通过没有加密的方式和服务器对话。这样就存在中间人攻击的潜在威胁，跳转过程可能被恶意网站利用来直接接触用户信息，而不是原来的加密信息。
 
 网站通过HTTP Strict Transport Security通知浏览器，这个网站禁止使用HTTP方式加载，浏览器应该自动把所有尝试使用HTTP的请求自动替换为HTTPS请求。
@@ -39,7 +40,7 @@ Strict-Transport-Security: max-age=3600; includeSubDomains
 
 ## X-Content-Type-Options
 X-Content-Type-Options 响应头相当于一个提示标志，被服务器用户提示浏览器一定要遵循 Content-Type 头中 MIME 类型的设定，而不能对其进行修改。
-### 功能
+### 说明
 
 它减少了浏览器可能“猜测”某些内容不正确的意外应用程序行为，例如当开发人员将一个页面标记为“HTML”，但浏览器认为它看起来像JavaScript并试图将其呈现为JavaScript时。这个头将确保浏览器始终按照服务器设置的MIME类型来解析。
 
@@ -49,7 +50,7 @@ X-Content-Type-Options: nosniff
 ```
 
 ## Cache-Control
-### 功能
+### 说明
 Cache-Control 通用消息头字段，被用于在 http 请求和响应中，通过指定指令来实现缓存机制。缓存指令是单向的，这意味着在请求中设置的指令，不一定被包含在响应中。
 
 任何包含有敏感信息的网页，例如用户个人信息页面或客户结帐页面，都应该设置为 no-cache。原因是防止共享计算机上的某人按下后退按钮或浏览历史并查看个人信息。
@@ -62,7 +63,7 @@ Cache-Control: no-cache
 ## X-Frame-Options
 X-Frame-Options 响应头是用来给浏览器指示允许一个页面可否在 , ,或者 中展现的标记。站点可以通过确保网站没有被嵌入到别人的站点里面，从而避免点击劫持攻击。
 
-### 功能
+### 说明
 
 如果恶意的站点将你的网页嵌入到 iframe 标签中, 在你不知道的情况下打开并点击恶意网站的某个按钮，恶意网站能够执行一个攻击通过运行一些 JavaScript 将捕获点击事件到 iframe 中,然后代表你与网站交互。
 
@@ -79,7 +80,8 @@ X-Frame-Options: ALLOW-FROM uri # 表示该页面可以在指定来源的 frame 
 
 ### Access-Control-Allow-Origin
 Access-Control-Allow-Origin 响应头指定了该响应的资源是否被允许与给定的 origin 共享。
-### 功能
+
+### 说明
 可以被用来可解决浏览器的跨域请求。
 
 比如一个站点 A 页面中发起一个 AJAX 请求到 站点 B， A B 不同源。正常情况下因为浏览器的同源策略将不会把 B 的响应结果返回给 A, 除非 B 在响应头中设置允许 A 站点发起请求。
@@ -91,7 +93,7 @@ Access-Control-Allow-Origin: http://someone.com # 允许特定域请求
 ```
 
 ## Set-Cookie
-### 功能
+### 说明
 Set-Cookie 响应头被用来由服务器端向客户端发送 cookie。
 
 ### 示例
@@ -103,7 +105,7 @@ Set-Cookie 响应头被用来由服务器端向客户端发送 cookie。
 Set-Cookie: <cookie-name>=<cookie-value>; Domain=<domain-value>; Secure; HttpOnly
 ```
 ## X-XSS-Protection
-### 功能
+### 说明
 X-XSS-Protection 响应头是Internet Explorer，Chrome和Safari的一个功能，当检测到跨站脚本攻击 (XSS)时，浏览器将停止加载页面。
 
 ### 示例
